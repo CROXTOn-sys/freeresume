@@ -4,7 +4,7 @@ const templates = [
   {
     badge: 'Popular',
     title: 'Shakra',
-    users: '1.3K users',
+    users: '17K+ users',
     variant: 'Shakra',
     templateId: 1,
     thumbClass: 'bg-[linear-gradient(135deg,#f0eeff_0%,#e8e0ff_100%)]',
@@ -14,7 +14,7 @@ const templates = [
   {
     badge: 'ATS Friendly',
     title: 'Ashish',
-    users: '1.1K users',
+    users: '11K+ users',
     variant: 'Ashish',
     templateId: 2,
     thumbClass: 'bg-[linear-gradient(135deg,#e8e0ff_0%,#d4ccff_100%)]',
