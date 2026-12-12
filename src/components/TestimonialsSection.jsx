@@ -5,13 +5,13 @@ const testimonials = [
     title: 'Unlike other websites',
     text: 'Unlike other websites This website allows for downloading all the hard work you did to lift yourself up and make a great resume.',
     name: 'Rama Rao A',
-    timeAgo: '1 week ago',
+    timeAgo: '1 month ago',
   },
   {
     title: 'Super easy to use',
     text: 'Super easy to use with the integrated AI tools and seamless transition between different designs and styles.',
     name: 'Pragathi K',
-    timeAgo: '1 month ago',
+    timeAgo: '2 months ago',
   },
   {
     title: 'Easy to understand',
