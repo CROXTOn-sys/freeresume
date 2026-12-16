@@ -10,7 +10,6 @@ const announcementMessages = [
   'Build an ATS-friendly resume',
   'Choose from professional templates',
   'Enhance your resume with AI',
-  'Unlimited Resume Downloads — Free Until December 15, 2026.',
 ];
 const announcementLoop = [...announcementMessages, ...announcementMessages, ...announcementMessages];
 
@@ -228,7 +227,7 @@ export default function Navbar(props = {}) {
       </nav>
 
       <div className="rl-announcement fixed left-0 right-0 top-[69px] z-[99] flex h-[32px] items-center overflow-hidden bg-[#171525] text-[11px] font-medium text-white lg:top-[77px] lg:h-[32px] lg:text-[13px]" role="region">
-        <span className="sr-only">Build an ATS-friendly resume with professional templates and AI. Unlimited Resume Downloads — Free Until December 15, 2026.</span>
+        <span className="sr-only">Build an ATS-friendly resume with professional templates and AI.</span>
         <div className="rl-announcement-track flex w-max items-center" aria-hidden="true">
           {[false, true].map((isDuplicate) => (
             <div
@@ -237,7 +236,7 @@ export default function Navbar(props = {}) {
               aria-hidden={isDuplicate ? 'true' : undefined}
             >
               {announcementLoop.map((message, index) => (
-                <span key={`${index}-${message}`} className={`inline-flex items-center gap-[10px] whitespace-nowrap px-[14px] ${message === 'Unlimited Resume Downloads — Free Until December 15, 2026.' ? 'font-bold text-[#c4b5fd]' : ''}`}>
+                <span key={`${index}-${message}`} className="inline-flex items-center gap-[10px] whitespace-nowrap px-[14px]">
                   {message}
                   <span className="h-[4px] w-[4px] rounded-full bg-[#a99cff]" aria-hidden="true" />
                 </span>
