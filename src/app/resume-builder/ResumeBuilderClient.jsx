@@ -672,7 +672,7 @@ export default function ResumeBuilderClient() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ context, fieldType: 'summary', targetJobTitle: tj.title || '', targetJobDescription: tj.description ? tj.description.slice(0, 400) : '' }),
               });
-              if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+              if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You've reached the AI suggestions limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
               const result = await res.json();
               if (result.suggestion) {
                 setUndoStack((prev) => ({ ...prev, summary: oldSummary }));
@@ -898,7 +898,7 @@ export default function ResumeBuilderClient() {
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ section: 'experience_bullet', text: b, context: `Role: ${exp.role} at ${exp.companyName}. Target job: ${tj.title || 'N/A'}. Job keywords: ${tj.description ? tj.description.slice(0, 300) : 'N/A'}. CRITICAL FIX: ${hint}. You MUST address this.` }),
                           });
-                          if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+                          if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You've reached the AI enhancement limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
                           const result = await res.json();
                           if (result.text) {
                             setData((p) => ({ ...p, experience: p.experience.map((e, i) => i === ei ? { ...e, bullets: e.bullets.map((bullet, j) => j === bi ? result.text : bullet) } : e) }));
@@ -938,7 +938,7 @@ export default function ResumeBuilderClient() {
                             targetJobDescription: targetJob.description ? targetJob.description.slice(0, 400) : ''
                           }) 
                         });
-                        if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+                        if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You've reached the AI suggestions limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
                         const result = await res.json();
                         if (result.suggestion) {
                           setUndoStack((prev) => ({ ...prev, [key]: oldValue }));
@@ -1075,7 +1075,7 @@ export default function ResumeBuilderClient() {
                             targetJobDescription: targetJob.description ? targetJob.description.slice(0, 400) : ''
                           }) 
                         });
-                        if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+                        if (res.status === 429) { setSuggesting(null); setConfirmModal({ message: "You've reached the AI suggestions limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
                         const result = await res.json();
                         if (result.suggestion) {
                           setUndoStack((prev) => ({ ...prev, [key]: oldValue }));
@@ -1436,7 +1436,7 @@ export default function ResumeBuilderClient() {
         targetJobDescription: targetJob.description ? targetJob.description.slice(0, 600) : '',
       };
       const res = await fetch('/api/ai-enhance-all', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You've reached the Enhance All limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
       const result = await res.json();
       if (!res.ok) throw new Error(result?.error || 'Enhancement failed');
       const enhanced = result.enhanced;
@@ -1479,7 +1479,7 @@ export default function ResumeBuilderClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(previewData),
       });
-      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You've reached the PDF generation limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
       if (!res.ok) throw new Error('PDF generation failed');
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -1517,7 +1517,7 @@ export default function ResumeBuilderClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(previewData),
       });
-      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You're going too fast! Please wait a moment before trying again.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
+      if (res.status === 429) { setDownloading(false); setConfirmModal({ message: "You've reached the DOCX generation limit. Please try again in a minute.", onConfirm: () => setConfirmModal(null), singleButton: true, confirmText: 'OK', confirmColor: 'bg-[#6C63FF]' }); return; }
       if (!res.ok) throw new Error('DOCX generation failed');
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);

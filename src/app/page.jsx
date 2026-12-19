@@ -148,7 +148,10 @@ export default function Page() {
 
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(payload?.details || payload?.error || 'Import failed');
+        const message = response.status === 429
+          ? "You've reached the resume import limit. Please try again in a minute."
+          : payload?.details || payload?.error || 'Import failed';
+        throw new Error(message);
       }
 
       try {
